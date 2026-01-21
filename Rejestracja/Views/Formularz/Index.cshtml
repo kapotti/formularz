@@ -1,0 +1,90 @@
+﻿@model Rejestracja.Models.RejestracjaViewModel
+
+@{
+    ViewData["Title"] = "Formularz rejestracyjny";
+}
+
+<h1>Formularz rejestracyjny</h1>
+
+<form asp-action="Index" method="post">
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <div class="form-group">
+        <label asp-for="Imie"></label>
+        <input asp-for="Imie" class="form-control" />
+        <span asp-validation-for="Imie" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Nazwisko"></label>
+        <input asp-for="Nazwisko" class="form-control" />
+        <span asp-validation-for="Nazwisko" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Email"></label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Haslo"></label>
+        <input asp-for="Haslo" class="form-control" />
+        <span asp-validation-for="Haslo" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="PotwierdzenieHasla"></label>
+        <input asp-for="PotwierdzenieHasla" class="form-control" />
+        <span asp-validation-for="PotwierdzenieHasla" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Telefon"></label>
+        <input asp-for="Telefon" class="form-control" />
+        <span asp-validation-for="Telefon" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Wiek"></label>
+        <input asp-for="Wiek" class="form-control" type="number" />
+        <span asp-validation-for="Wiek" class="text-danger"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="Miasto"></label>
+        <select asp-for="Miasto"
+                asp-items="Html.GetEnumSelectList<Rejestracja.Models.Miasto>()"
+                class="form-control">
+            <option value="">-- wybierz miasto --</option>
+        </select>
+        <span asp-validation-for="Miasto" class="text-danger"></span>
+    </div>
+
+    <br />
+
+    <button type="submit" class="btn btn-primary">Zarejestruj</button>
+    <button type="button" class="btn btn-secondary" onclick="wyczyscFormularz()">Wyczyść</button>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function wyczyscFormularz() {
+            var form = document.querySelector('form');
+            if (form) {
+                form.reset();
+                // Czyścimy komunikaty walidacji po stronie klienta
+                var validationMessages = document.querySelectorAll('.text-danger');
+                validationMessages.forEach(function (el) {
+                    el.innerText = '';
+                });
+            }
+        }
+    </script>
+}
